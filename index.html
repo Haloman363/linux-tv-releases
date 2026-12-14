@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux TV — turn a mini PC into a TV box</title>
+<meta name="description" content="An installer image that turns a mini PC into a couch-friendly TV box for streaming, game streaming and emulation. Built on Bazzite.">
+<meta property="og:title" content="Linux TV">
+<meta property="og:description" content="Turn a mini PC into a TV box for streaming, game streaming and emulation.">
+<meta property="og:image" content="https://tv.haloman.meme/menu.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230f1013'/><rect x='5' y='7' width='22' height='15' rx='3' fill='%23f0a81c'/><rect x='11' y='25' width='10' height='2' rx='1' fill='%23f0a81c'/></svg>">
+<style>
+:root { --bg:#0f1013; --panel:#17191f; --line:#272a33; --text:#eef0f4; --muted:#a2a8b6; --accent:#f0a81c; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { scroll-behavior:smooth; }
+body { background:radial-gradient(ellipse 70% 520px at 50% 0,rgba(240,168,28,.14),transparent) no-repeat var(--bg); color:var(--text); font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+.wrap { width:min(1080px,100% - 40px); margin:0 auto; }
+a { color:var(--accent); text-underline-offset:3px; }
+a:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+nav { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:20px 0; flex-wrap:wrap; }
+nav strong { font-size:1.1rem; letter-spacing:-.01em; }
+nav div { display:flex; gap:22px; }
+nav a { color:var(--muted); text-decoration:none; font-size:.95rem; }
+nav a:hover { color:var(--text); }
+header { text-align:center; padding:64px 0 40px; }
+h1 { text-wrap:balance; font-size:clamp(2.3rem,6vw,4.2rem); line-height:1.05; letter-spacing:-.035em; }
+header p { color:var(--muted); font-size:1.2rem; max-width:40em; margin:20px auto 30px; }
+.pill { display:inline-block; border:1px solid var(--line); border-radius:99px; padding:4px 14px; font-size:.85rem; color:var(--muted); margin-bottom:24px; }
+.button { display:inline-block; background:var(--accent); color:#17120a; font-weight:600; text-decoration:none; padding:12px 24px; border-radius:10px; margin:4px; }
+.button.ghost { background:none; color:var(--text); border:1px solid var(--line); }
+figure { margin:48px auto 0; max-width:960px; border:1px solid var(--line); border-radius:18px; padding:10px; background:var(--panel); box-shadow:0 30px 80px rgba(0,0,0,.55); }
+figure img { display:block; width:100%; height:auto; border-radius:10px; }
+figcaption { color:var(--muted); font-size:.85rem; padding:10px 6px 2px; }
+section { padding:72px 0 0; }
+h2 { font-size:clamp(1.6rem,3vw,2.1rem); letter-spacing:-.02em; margin-bottom:24px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:24px; }
+h3 { font-size:1.08rem; margin-bottom:6px; }
+.card p { color:var(--muted); font-size:.97rem; }
+ol.grid { list-style:none; counter-reset:step; }
+ol .card::before { counter-increment:step; content:counter(step); display:block; color:var(--accent); font-weight:700; font-size:1.5rem; margin-bottom:6px; }
+.scroll { overflow-x:auto; border:1px solid var(--line); border-radius:14px; }
+table { border-collapse:collapse; width:100%; min-width:420px; }
+th,td { text-align:left; padding:12px 20px; border-bottom:1px solid var(--line); }
+th { background:var(--panel); font-size:.85rem; color:var(--muted); font-weight:600; }
+tr:last-child td { border-bottom:0; }
+footer { margin-top:88px; border-top:1px solid var(--line); padding:28px 0 44px; color:var(--muted); font-size:.88rem; }
+footer p + p { margin-top:8px; }
+</style>
+</head>
+<body>
+<nav class="wrap">
+  <strong>Linux TV</strong>
+  <div><a href="#features">Features</a><a href="#setup">Setup</a><a href="#controls">Controls</a><a href="#status">Status</a></div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <span class="pill">Early build &middot; tested in virtual machines</span>
+    <h1>Your TV, without the smart TV.</h1>
+    <p>One installer image turns a mini PC into a TV box for streaming, game streaming and emulation. Choose what goes on it before you install.</p>
+    <a class="button" href="#features">See what it does</a>
+    <a class="button ghost" href="https://github.com/Haloman363/linux-tv-releases">View on GitHub</a>
+    <figure>
+      <img src="menu.png" width="1280" height="800" alt="The Linux TV home screen: twelve large app tiles, with Plex selected">
+      <figcaption>The home screen, driven entirely by a controller. Screenshot from a virtual machine.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="features">
+    <h2>What you get</h2>
+    <div class="grid">
+      <div class="card"><h3>Streaming apps</h3><p>Plex, YouTube, Jellyfin, Spotify, Twitch, Hulu, Netflix, Disney+, Prime Video, or any website you add.</p></div>
+      <div class="card"><h3>Game streaming</h3><p>Moonlight, with your gaming PC already listed. Pair once and play.</p></div>
+      <div class="card"><h3>Emulation</h3><p>RetroDECK or EmuDeck, with an optional games folder from your NAS. No games or BIOS files are included.</p></div>
+      <div class="card"><h3>Two front ends</h3><p>Steam Big Picture, or a small home screen of its own that needs no Steam account.</p></div>
+      <div class="card"><h3>A browser you control</h3><p>YouTube and the browser run Firefox with the extensions you pick, such as uBlock Origin and SponsorBlock.</p></div>
+      <div class="card"><h3>Stays current</h3><p>The system and apps update as usual. Linux TV's own programs install only signed releases.</p></div>
+    </div>
+  </section>
+
+  <section id="setup">
+    <h2>Three steps to the couch</h2>
+    <ol class="grid">
+      <li class="card"><h3>Choose</h3><p>Pick apps, Wi-Fi, time zone and extras in the builder window.</p></li>
+      <li class="card"><h3>Build</h3><p>It produces an installer ISO made for your box. Keep it private: it holds your Wi-Fi password.</p></li>
+      <li class="card"><h3>Install</h3><p>Boot the mini PC from USB and confirm the disk. The rest runs by itself.</p></li>
+    </ol>
+  </section>
+
+  <section id="controls">
+    <h2>Controls on the home screen</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">Do this</th><th scope="col">To get this</th></tr></thead>
+        <tbody>
+          <tr><td>D-pad or left stick, then A</td><td>Pick and open an app</td></tr>
+          <tr><td>Hold Start + Select for 2 seconds</td><td>Close the app</td></tr>
+          <tr><td>Left stick inside a web app</td><td>Move the mouse; A clicks, B goes back</td></tr>
+          <tr><td>Right stick inside a web app</td><td>Scroll</td></tr>
+          <tr><td>Hold the right stick for 1 second</td><td>Mouse anywhere; again to put it away</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="status">
+    <h2>Where it stands</h2>
+    <div class="grid">
+      <div class="card"><h3>Checked in virtual machines</h3><p>Install, first-boot setup, app launching, controller input, Secure Boot enrollment and signed updates.</p></div>
+      <div class="card"><h3>Still to check on real hardware</h3><p>Video and DRM playback, Wi-Fi cards, physical controllers, wake from sleep and HDMI-CEC.</p></div>
+      <div class="card"><h3>Requirements</h3><p>A 64-bit Intel or AMD mini PC and internet during install. Built on <a href="https://bazzite.gg">Bazzite</a>.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>A personal project. The source is private for now; the public repository holds this site and signed update files.</p>
+    <p>Not affiliated with Bazzite, Valve or any streaming service. All names are trademarks of their owners.</p>
+  </div>
+</footer>
+</body>
+</html>
